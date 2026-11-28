@@ -1,0 +1,178 @@
+import numpy as np
+import pandas as pd
+from lightgbm import LGBMClassifier
+from sklearn.metrics import f1_score
+from sklearn.utils import resample
+import pickle
+import warnings
+warnings.filterwarnings('ignore')
+
+# ==================== 설정 ====================
+BASE_PATH = r'D:\PAMAP2_Dataset\Protocol'
+SUBJECTS = [101, 102, 103, 104, 105, 106, 107, 108]
+WINDOW = 30
+
+LABEL_MAP = {
+    1: 0, 2: 0, 3: 0,
+    4: 1, 5: 1, 12: 1, 13: 1, 16: 1, 17: 1,
+    6: 2, 7: 2, 24: 2,
+}
+
+ALL_COLUMNS = ['timestamp', 'activity_id', 'heart_rate'] + \
+              ['chest_' + str(i) for i in range(17)] + \
+              ['hand_temp', 'hand_acc_x', 'hand_acc_y', 'hand_acc_z',
+               'hand_acc2_x', 'hand_acc2_y', 'hand_acc2_z',
+               'hand_gyro_x', 'hand_gyro_y', 'hand_gyro_z',
+               'hand_mag_x', 'hand_mag_y', 'hand_mag_z',
+               'hand_ori_x', 'hand_ori_y', 'hand_ori_z', 'hand_ori_w'] + \
+              ['ankle_' + str(i) for i in range(17)]
+
+# ==================== 함수 정의 ====================
+def process_subject(subject_id):
+    path = f'{BASE_PATH}\\subject{subject_id}.dat'
+    try:
+        df = pd.read_csv(path, sep=' ', header=None, names=ALL_COLUMNS)
+    except:
+        print(f"  S{subject_id} 로드 실패 - 스킵")
+        return None
+
+    df = df[['timestamp', 'activity_id', 'heart_rate',
+             'hand_acc_x', 'hand_acc_y', 'hand_acc_z',
+             'hand_temp']].copy()
+
+    df['heart_rate'] = df['heart_rate'].fillna(method='ffill').fillna(method='bfill')
+    df['hand_temp'] = df['hand_temp'].fillna(method='ffill').fillna(method='bfill')
+    df['hand_acc_x'] = df['hand_acc_x'].fillna(method='ffill').fillna(method='bfill')
+    df['hand_acc_y'] = df['hand_acc_y'].fillna(method='ffill').fillna(method='bfill')
+    df['hand_acc_z'] = df['hand_acc_z'].fillna(method='ffill').fillna(method='bfill')
+
+    df = df[df['activity_id'].isin(LABEL_MAP.keys())].copy()
+    df['label'] = df['activity_id'].map(LABEL_MAP)
+    df = df.drop('activity_id', axis=1).reset_index(drop=True)
+
+    df = df.iloc[::100].reset_index(drop=True)
+
+    rows = []
+    for i in range(WINDOW, len(df)):
+        window = df.iloc[i-WINDOW:i]
+        label_val = window['label'].mode()[0]
+
+        abs_acc = np.abs(window['hand_acc_x']) + np.abs(window['hand_acc_y']) + np.abs(window['hand_acc_z'])
+        sma = abs_acc.mean()
+        acc_var = window['hand_acc_x'].var() + window['hand_acc_y'].var() + window['hand_acc_z'].var()
+        acc_max = abs_acc.max()
+        acc_range = abs_acc.max() - abs_acc.min()
+
+        hr_mean = window['heart_rate'].mean()
+        hr_std = window['heart_rate'].std()
+        hr_min = window['heart_rate'].min()
+        hr_max = window['heart_rate'].max()
+        hr_range = hr_max - hr_min
+
+        hr_diff = np.diff(window['heart_rate'].values)
+        hrv_rmssd = np.sqrt(np.mean(hr_diff**2)) if len(hr_diff) > 0 else 0
+        hr_rise_rate = np.polyfit(range(WINDOW), window['heart_rate'].values, 1)[0]
+
+        temp_mean = window['hand_temp'].mean()
+        temp_std = window['hand_temp'].std()
+        temp_min = window['hand_temp'].min()
+        temp_max = window['hand_temp'].max()
+        temp_slope = np.polyfit(range(WINDOW), window['hand_temp'].values, 1)[0]
+
+        rows.append({
+            'sma': sma, 'acc_var': acc_var,
+            'acc_max': acc_max, 'acc_range': acc_range,
+            'hr_mean': hr_mean, 'hr_std': hr_std,
+            'hr_min': hr_min, 'hr_max': hr_max, 'hr_range': hr_range,
+            'hrv_rmssd': hrv_rmssd, 'hr_rise_rate': hr_rise_rate,
+            'temp_mean': temp_mean, 'temp_std': temp_std,
+            'temp_min': temp_min, 'temp_max': temp_max, 'temp_slope': temp_slope,
+            'label': label_val,
+            'subject': subject_id
+        })
+
+    return pd.DataFrame(rows)
+
+# ==================== 전체 피험자 처리 ====================
+print("전체 피험자 데이터 처리 중...")
+all_dfs = []
+
+for sid in SUBJECTS:
+    print(f"  S{sid} 처리 중...")
+    result = process_subject(sid)
+    if result is not None:
+        all_dfs.append(result)
+        print(f"  S{sid} 완료 - {len(result)}개 윈도우")
+
+master_df = pd.concat(all_dfs, ignore_index=True)
+print(f"\n마스터 데이터셋 shape: {master_df.shape}")
+print(f"\n라벨 분포:")
+print(master_df['label'].value_counts().rename({0:'정지', 1:'이동', 2:'고강도'}))
+
+# ==================== LOSO 교차검증 ====================
+print("\n===== LOSO 교차검증 시작 =====")
+subjects = master_df['subject'].unique()
+all_f1 = []
+
+for test_subject in subjects:
+    train_df = master_df[master_df['subject'] != test_subject]
+    test_df = master_df[master_df['subject'] == test_subject]
+
+    min_count = train_df['label'].value_counts().min()
+    balanced_dfs = []
+    for label in [0, 1, 2]:
+        df_label = train_df[train_df['label'] == label]
+        df_down = resample(df_label, n_samples=min_count, random_state=42)
+        balanced_dfs.append(df_down)
+    train_balanced = pd.concat(balanced_dfs)
+
+    X_train = train_balanced.drop(['label', 'subject'], axis=1)
+    y_train = train_balanced['label']
+    X_test = test_df.drop(['label', 'subject'], axis=1)
+    y_test = test_df['label']
+
+    model = LGBMClassifier(n_estimators=100, random_state=42, n_jobs=-1, verbose=-1)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+
+    f1 = f1_score(y_test, y_pred, average='macro')
+    all_f1.append(f1)
+    print(f"  S{test_subject} - F1: {f1:.3f}")
+
+print(f"\n===== 최종 결과 =====")
+print(f"평균 F1 (macro): {np.mean(all_f1):.3f} ± {np.std(all_f1):.3f}")
+
+# ==================== 최종 모델 학습 및 저장 ====================
+print("\n최종 모델 학습 및 저장 중...")
+
+min_count = master_df['label'].value_counts().min()
+balanced_dfs = []
+for label in [0, 1, 2]:
+    df_label = master_df[master_df['label'] == label]
+    df_down = resample(df_label, n_samples=min_count, random_state=42)
+    balanced_dfs.append(df_down)
+df_balanced = pd.concat(balanced_dfs)
+
+X_all = df_balanced.drop(['label', 'subject'], axis=1)
+y_all = df_balanced['label']
+
+final_model = LGBMClassifier(n_estimators=100, random_state=42, n_jobs=-1, verbose=-1)
+final_model.fit(X_all, y_all)
+
+with open(r'D:\PAMAP2_Dataset\pamap2_model.pkl', 'wb') as f:
+    pickle.dump(final_model, f)
+
+feature_cols = list(X_all.columns)
+with open(r'D:\PAMAP2_Dataset\pamap2_features.pkl', 'wb') as f:
+    pickle.dump(feature_cols, f)
+
+print("저장 완료!")
+print(f"모델: D:\\PAMAP2_Dataset\\pamap2_model.pkl")
+print(f"피처: D:\\PAMAP2_Dataset\\pamap2_features.pkl")
+print(f"\n피처 목록 ({len(feature_cols)}개):")
+print(feature_cols)
+
+# ==================== 피처 중요도 ====================
+print("\n===== 피처 중요도 =====")
+importances = pd.Series(final_model.feature_importances_, index=X_all.columns)
+print(importances.sort_values(ascending=False))
