@@ -1,0 +1,10 @@
+{
+  "experiment": "exp4_specaugment",
+  "best_val_macro_f1": 0.3326445097709779,
+  "test_loss": 1.2350466812751446,
+  "accuracy": 0.5603465645778762,
+  "macro_precision": 0.4002704330412919,
+  "macro_recall": 0.44833802115053556,
+  "macro_f1": 0.39368526462969133,
+  "weighted_f1": 0.557626567003057
+}

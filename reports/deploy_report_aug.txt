@@ -1,0 +1,36 @@
+nat 앙상블: 검증 Macro F1 전체 0.6322 / 원래 0.6557 / 변형 0.5400, 온도 T 1.10, ECE 0.025 NLL 1.074 (검증 5575개)
+base 앙상블: 검증 Macro F1 전체 0.6223 / 원래 0.6439 / 변형 0.5203, 온도 T 1.00, ECE 0.021 NLL 1.081 (검증 5575개)
+{
+  "layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "crop_sec": 3.0,
+  "min_sec": 1.0,
+  "win_sec": 3.0,
+  "min_rest": 1.0,
+  "max_win": 3,
+  "min_user_utts": 30,
+  "n_members": 8,
+  "losses": [
+    "ce",
+    "wce",
+    "focal",
+    "la"
+  ],
+  "seeds": 2,
+  "tiers": {
+    "assertive": 0.6,
+    "hedged": 0.4
+  },
+  "trained": "2026-11-07 05:36:57",
+  "train_rows": 59272,
+  "val_rows": 5575,
+  "aug_copies": 2,
+  "note": "원래 + 마이크 변형 행 학습 후보. 실제 마이크 시험으로 확인 전에는 배포 모델로 쓰지 않음."
+}

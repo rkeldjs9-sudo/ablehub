@@ -1,0 +1,544 @@
+=== 데이터 점검 시작 ===
+검색 폴더: C:\Users\PC_1\Desktop\ablehub-model
+
+[1] CSV 목록
+ - classification_report.csv  행=13  컬럼=['', 'precision', 'recall', 'f1-score', 'support']
+ - confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - dataset.csv  행=14889  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - dataset_3speakers.csv  행=44697  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - dataset_8speakers.csv  행=109282  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - dataset_f0001_f0002.csv  행=29796  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - exp1_focal_loss_history.csv  행=19  컬럼=['epoch', 'train_loss', 'train_accuracy', 'val_loss', 'val_accuracy', 'val_macro_f1']
+ - exp2_weighted_sampler_history.csv  행=30  컬럼=['epoch', 'train_loss', 'train_accuracy', 'val_loss', 'val_accuracy', 'val_macro_f1']
+ - exp3_focal_sampler_history.csv  행=30  컬럼=['epoch', 'train_loss', 'train_accuracy', 'val_loss', 'val_accuracy', 'val_macro_f1']
+ - exp4_specaugment_classification_report.csv  행=13  컬럼=['', 'precision', 'recall', 'f1-score', 'support']
+ - exp4_specaugment_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - exp4_specaugment_history.csv  행=21  컬럼=['epoch', 'train_loss', 'train_accuracy', 'val_loss', 'val_accuracy', 'val_macro_f1']
+ - experiment_comparison.csv  행=4  컬럼=['Experiment', 'Loss', 'Sampler', 'Augmentation', 'Best Val F1', 'Test Accuracy', 'Test Macro F1', 'Test Weighted F1']
+ - experiment_results.csv  행=3  컬럼=['experiment', 'loss', 'sampler', 'augment', 'best_val_macro_f1', 'model_path']
+ - inference_test_results.csv  행=20  컬럼=['file', 'true_emotion', 'predicted_emotion', 'confidence', 'correct']
+ - normalized_dataset.csv  행=119200  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - results\bilstm_history.csv  행=26  컬럼=['epoch', 'train_loss', 'val_loss', 'val_accuracy', 'val_macro_f1', 'val_weighted_f1', 'val_macro_precision', 'val_macro_recall', 'epoch_time_sec']
+ - results\bilstm_val_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\bilstm_val_per_class.csv  행=10  컬럼=['emotion', 'precision', 'recall', 'f1', 'support']
+ - results\cnn_bilstm_history.csv  행=17  컬럼=['epoch', 'train_loss', 'val_loss', 'val_accuracy', 'val_macro_f1', 'val_weighted_f1', 'val_macro_precision', 'val_macro_recall', 'epoch_time_sec']
+ - results\cnn_bilstm_val_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\cnn_bilstm_val_per_class.csv  행=10  컬럼=['emotion', 'precision', 'recall', 'f1', 'support']
+ - results\cnn_transformer_history.csv  행=14  컬럼=['epoch', 'train_loss', 'val_loss', 'val_accuracy', 'val_macro_f1', 'val_weighted_f1', 'val_macro_precision', 'val_macro_recall', 'epoch_time_sec']
+ - results\cnn_transformer_val_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\cnn_transformer_val_per_class.csv  행=10  컬럼=['emotion', 'precision', 'recall', 'f1', 'support']
+ - results\exp5_se_val_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\exp5_se_val_per_class.csv  행=10  컬럼=['emotion', 'precision', 'recall', 'f1', 'support']
+ - results\exp6_residual_history.csv  행=18  컬럼=['epoch', 'train_loss', 'val_loss', 'val_accuracy', 'val_macro_f1', 'val_weighted_f1', 'val_macro_precision', 'val_macro_recall', 'epoch_time_sec']
+ - results\exp6_residual_val_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\exp6_residual_val_per_class.csv  행=10  컬럼=['emotion', 'precision', 'recall', 'f1', 'support']
+ - results\final_test_baseline_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\final_test_baseline_per_class.csv  행=10  컬럼=['model', 'emotion', 'precision', 'recall', 'f1', 'support']
+ - results\final_test_bilstm_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\final_test_bilstm_per_class.csv  행=10  컬럼=['model', 'emotion', 'precision', 'recall', 'f1', 'support']
+ - results\final_test_cnn_bilstm_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\final_test_cnn_bilstm_per_class.csv  행=10  컬럼=['model', 'emotion', 'precision', 'recall', 'f1', 'support']
+ - results\final_test_comparison.csv  행=5  컬럼=['model', 'num_params', 'test_accuracy', 'test_macro_precision', 'test_macro_recall', 'test_macro_f1', 'test_weighted_f1']
+ - results\final_test_per_class_all_models.csv  행=50  컬럼=['model', 'emotion', 'precision', 'recall', 'f1', 'support']
+ - results\final_test_residual_cnn_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\final_test_residual_cnn_per_class.csv  행=10  컬럼=['model', 'emotion', 'precision', 'recall', 'f1', 'support']
+ - results\final_test_se_cnn_confusion_matrix.csv  행=10  컬럼=['', 'ANGRY', 'ANXIOUS', 'DOUBT', 'DRY', 'FEAR', 'HURRY', 'JOY', 'NEUTRAL', 'SAD', 'SURPRISE']
+ - results\final_test_se_cnn_per_class.csv  행=10  컬럼=['model', 'emotion', 'precision', 'recall', 'f1', 'support']
+ - test.csv  행=14889  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - train.csv  행=89391  컬럼=['audio_path', 'emotion', 'speaker_id']
+ - training_history.csv  행=21  컬럼=['epoch', 'train_loss', 'train_accuracy', 'val_loss', 'val_accuracy', 'val_macro_f1']
+ - validation.csv  행=14920  컬럼=['audio_path', 'emotion', 'speaker_id']
+
+[2] 컬럼 자동 탐지 + 라벨 분포
+
+* classification_report.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'': 'ANGRY', 'precision': '0.44654459539279384', 'recall': '0.40997830802603036', 'f1-score': '0.42748091603053434', 'support': '1844.0'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '756', 'ANXIOUS': '185', 'DOUBT': '60', 'DRY': '64', 'FEAR': '43'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* dataset.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=None
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\F0001\\wav_48000\\F0001_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'F0001'}
+   NEUTRAL            4797   32.22%
+   SAD                1898   12.75%
+   ANGRY              1844   12.38%
+   JOY                1755   11.79%
+   ANXIOUS            1688   11.34%
+   DRY                1280    8.60%
+   SURPRISE            775    5.21%
+   DOUBT               612    4.11%
+   HURRY               162    1.09%
+   FEAR                 78    0.52%
+   -> 최다/최소 비율 = 61.5 : 1  (클래스 10개)
+
+* dataset_3speakers.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=None
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\F0001\\wav_48000\\F0001_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'F0001'}
+   NEUTRAL           14391   32.20%
+   ANGRY              5846   13.08%
+   SAD                5558   12.43%
+   JOY                5231   11.70%
+   ANXIOUS            4983   11.15%
+   DRY                3718    8.32%
+   SURPRISE           2297    5.14%
+   DOUBT              1848    4.13%
+   HURRY               580    1.30%
+   FEAR                245    0.55%
+   -> 최다/최소 비율 = 58.7 : 1  (클래스 10개)
+
+* dataset_8speakers.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=None
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\F0001\\wav_48000\\F0001_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'F0001'}
+   NEUTRAL           28782   26.34%
+   ANGRY             15580   14.26%
+   SAD               14822   13.56%
+   JOY               13956   12.77%
+   ANXIOUS           13288   12.16%
+   DRY                9915    9.07%
+   SURPRISE           6122    5.60%
+   DOUBT              4933    4.51%
+   HURRY              1231    1.13%
+   FEAR                653    0.60%
+   -> 최다/최소 비율 = 44.1 : 1  (클래스 10개)
+
+* dataset_f0001_f0002.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=None
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\F0001\\wav_48000\\F0001_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'F0001'}
+   NEUTRAL            9594   32.20%
+   ANGRY              3889   13.05%
+   SAD                3713   12.46%
+   JOY                3490   11.71%
+   ANXIOUS            3315   11.13%
+   DRY                2471    8.29%
+   SURPRISE           1531    5.14%
+   DOUBT              1237    4.15%
+   HURRY               393    1.32%
+   FEAR                163    0.55%
+   -> 최다/최소 비율 = 58.9 : 1  (클래스 10개)
+
+* exp1_focal_loss_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '6.5386', 'train_accuracy': '0.3652', 'val_loss': '6.5575', 'val_accuracy': '0.4217', 'val_macro_f1': '0.197'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* exp2_weighted_sampler_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '1.4877', 'train_accuracy': '0.1301', 'val_loss': '3.3702', 'val_accuracy': '0.02', 'val_macro_f1': '0.0194'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* exp3_focal_sampler_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '15.9596', 'train_accuracy': '0.1288', 'val_loss': '10.4496', 'val_accuracy': '0.0192', 'val_macro_f1': '0.0125'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* exp4_specaugment_classification_report.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'': 'ANGRY', 'precision': '0.5147881694644284', 'recall': '0.3492407809110629', 'f1-score': '0.4161550888529887', 'support': '1844.0'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* exp4_specaugment_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '644', 'ANXIOUS': '129', 'DOUBT': '132', 'DRY': '52', 'FEAR': '72'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* exp4_specaugment_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '2.0802', 'train_accuracy': '0.3696', 'val_loss': '1.7342', 'val_accuracy': '0.4246', 'val_macro_f1': '0.225'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* experiment_comparison.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'Experiment': 'baseline', 'Loss': 'Weighted CE', 'Sampler': 'False', 'Augmentation': 'Waveform', 'Best Val F1': '0.3324', 'Test Accuracy': '0.5657'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* experiment_results.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'experiment': 'exp1_focal_loss', 'loss': 'focal', 'sampler': 'False', 'augment': 'True', 'best_val_macro_f1': '0.318453981672855', 'model_path': 'C:\\Users\\PC_1\\Desktop\\ablehub-model\\exp1_focal_loss_model.pt'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* inference_test_results.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=file  분할추정=test
+   첫 행 예시: {'file': 'M0004_013886.wav', 'true_emotion': 'ANGRY', 'predicted_emotion': 'JOY', 'confidence': '0.248', 'correct': 'False'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* normalized_dataset.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=None
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\F0001\\wav_48000\\F0001_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'F0001'}
+   NEUTRAL           38376   32.19%
+   ANGRY             15580   13.07%
+   SAD               14822   12.43%
+   JOY               13956   11.71%
+   ANXIOUS           13288   11.15%
+   DRY                9915    8.32%
+   SURPRISE           6122    5.14%
+   DOUBT              4933    4.14%
+   HURRY              1555    1.30%
+   FEAR                653    0.55%
+   -> 최다/최소 비율 = 58.8 : 1  (클래스 10개)
+
+* results\bilstm_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '1.9952661300716086', 'val_loss': '1.9969016290621846', 'val_accuracy': '0.39953083109919574', 'val_macro_f1': '0.15776740372033954', 'val_weighted_f1': '0.3314077741375703'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\bilstm_val_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '1339', 'ANXIOUS': '33', 'DOUBT': '48', 'DRY': '76', 'FEAR': '50'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\bilstm_val_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'emotion': 'ANGRY', 'precision': '0.26', 'recall': '0.6503156872268091', 'f1': '0.3714800943265363', 'support': '2059'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\cnn_bilstm_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '2.057721018800534', 'val_loss': '1.7106669829294445', 'val_accuracy': '0.4227882037533512', 'val_macro_f1': '0.2015686403607861', 'val_weighted_f1': '0.38043086472314697'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\cnn_bilstm_val_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '724', 'ANXIOUS': '83', 'DOUBT': '78', 'DRY': '185', 'FEAR': '41'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\cnn_bilstm_val_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'emotion': 'ANGRY', 'precision': '0.39135135135135135', 'recall': '0.3516270033997086', 'f1': '0.3704272192376567', 'support': '2059'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\cnn_transformer_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '2.2480667936932734', 'val_loss': '1.9991799783450988', 'val_accuracy': '0.2955093833780161', 'val_macro_f1': '0.08089912438331609', 'val_weighted_f1': '0.2277865549243056'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\cnn_transformer_val_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '373', 'ANXIOUS': '44', 'DOUBT': '0', 'DRY': '0', 'FEAR': '0'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\cnn_transformer_val_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'emotion': 'ANGRY', 'precision': '0.1969376979936642', 'recall': '0.18115590092277806', 'f1': '0.18871742980015177', 'support': '2059'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\exp5_se_val_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '859', 'ANXIOUS': '108', 'DOUBT': '158', 'DRY': '140', 'FEAR': '44'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\exp5_se_val_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'emotion': 'ANGRY', 'precision': '0.36615515771526', 'recall': '0.4171928120446819', 'f1': '0.39001135073779797', 'support': '2059'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\exp6_residual_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=None
+   첫 행 예시: {'epoch': '1', 'train_loss': '2.056008119897106', 'val_loss': '3.1081306899840326', 'val_accuracy': '0.1220509383378016', 'val_macro_f1': '0.07112031993134925', 'val_weighted_f1': '0.062117237550603735'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\exp6_residual_val_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '884', 'ANXIOUS': '125', 'DOUBT': '88', 'DRY': '140', 'FEAR': '28'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\exp6_residual_val_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=val
+   첫 행 예시: {'emotion': 'ANGRY', 'precision': '0.3813632441760138', 'recall': '0.4293346284604177', 'f1': '0.4039296321681517', 'support': '2059'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\final_test_baseline_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '756', 'ANXIOUS': '185', 'DOUBT': '60', 'DRY': '64', 'FEAR': '43'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\final_test_baseline_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'Baseline', 'emotion': 'ANGRY', 'precision': '0.44654459539279384', 'recall': '0.40997830802603036', 'f1': '0.42748091603053434', 'support': '1844'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\final_test_bilstm_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '1102', 'ANXIOUS': '26', 'DOUBT': '38', 'DRY': '78', 'FEAR': '17'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\final_test_bilstm_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'BiLSTM', 'emotion': 'ANGRY', 'precision': '0.31960556844547566', 'recall': '0.5976138828633406', 'f1': '0.41647770219198793', 'support': '1844'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\final_test_cnn_bilstm_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '774', 'ANXIOUS': '87', 'DOUBT': '62', 'DRY': '115', 'FEAR': '15'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\final_test_cnn_bilstm_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'CNN-BiLSTM', 'emotion': 'ANGRY', 'precision': '0.4722391702257474', 'recall': '0.4197396963123644', 'f1': '0.4444444444444444', 'support': '1844'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\final_test_comparison.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'Baseline', 'num_params': '391370', 'test_accuracy': '0.5656524951306333', 'test_macro_precision': '0.4065475902191046', 'test_macro_recall': '0.4583187371727194', 'test_macro_f1': '0.4018433634906227'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\final_test_per_class_all_models.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'Baseline', 'emotion': 'ANGRY', 'precision': '0.44654459539279384', 'recall': '0.40997830802603036', 'f1': '0.42748091603053434', 'support': '1844'}
+   ANGRY                 5   10.00%
+   ANXIOUS               5   10.00%
+   DOUBT                 5   10.00%
+   DRY                   5   10.00%
+   FEAR                  5   10.00%
+   HURRY                 5   10.00%
+   JOY                   5   10.00%
+   NEUTRAL               5   10.00%
+   SAD                   5   10.00%
+   SURPRISE              5   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\final_test_residual_cnn_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '987', 'ANXIOUS': '107', 'DOUBT': '73', 'DRY': '70', 'FEAR': '17'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\final_test_residual_cnn_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'Residual-CNN', 'emotion': 'ANGRY', 'precision': '0.41210855949895614', 'recall': '0.5352494577006508', 'f1': '0.4656758669497523', 'support': '1844'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* results\final_test_se_cnn_confusion_matrix.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'': 'ANGRY', 'ANGRY': '840', 'ANXIOUS': '96', 'DOUBT': '149', 'DRY': '95', 'FEAR': '21'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* results\final_test_se_cnn_per_class.csv
+   라벨컬럼=emotion  화자컬럼=None  경로컬럼=None  분할추정=test
+   첫 행 예시: {'model': 'SE-CNN', 'emotion': 'ANGRY', 'precision': '0.4472843450479233', 'recall': '0.455531453362256', 'f1': '0.45137023105857066', 'support': '1844'}
+   ANGRY                 1   10.00%
+   ANXIOUS               1   10.00%
+   DOUBT                 1   10.00%
+   DRY                   1   10.00%
+   FEAR                  1   10.00%
+   HURRY                 1   10.00%
+   JOY                   1   10.00%
+   NEUTRAL               1   10.00%
+   SAD                   1   10.00%
+   SURPRISE              1   10.00%
+   -> 최다/최소 비율 = 1.0 : 1  (클래스 10개)
+
+* test.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=test
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\M0004\\wav_48000\\M0004_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'M0004'}
+   NEUTRAL            4797   32.22%
+   SAD                1898   12.75%
+   ANGRY              1844   12.38%
+   JOY                1755   11.79%
+   ANXIOUS            1688   11.34%
+   DRY                1280    8.60%
+   SURPRISE            775    5.21%
+   DOUBT               612    4.11%
+   HURRY               162    1.09%
+   FEAR                 78    0.52%
+   -> 최다/최소 비율 = 61.5 : 1  (클래스 10개)
+
+* train.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=train
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\F0001\\wav_48000\\F0001_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'F0001'}
+   NEUTRAL           28782   32.20%
+   ANGRY             11677   13.06%
+   SAD               11111   12.43%
+   JOY               10463   11.70%
+   ANXIOUS            9975   11.16%
+   DRY                7448    8.33%
+   SURPRISE           4594    5.14%
+   DOUBT              3693    4.13%
+   HURRY              1158    1.30%
+   FEAR                490    0.55%
+   -> 최다/최소 비율 = 58.7 : 1  (클래스 10개)
+
+* training_history.csv
+   라벨컬럼=None  화자컬럼=None  경로컬럼=None  분할추정=train
+   첫 행 예시: {'epoch': '1', 'train_loss': '2.0404', 'train_accuracy': '0.3975', 'val_loss': '1.9041', 'val_accuracy': '0.3685', 'val_macro_f1': '0.2111'}
+   (라벨 컬럼 후보 없음 -> 컬럼명을 알려주세요)
+
+* validation.csv
+   라벨컬럼=emotion  화자컬럼=speaker_id  경로컬럼=audio_path  분할추정=val
+   첫 행 예시: {'audio_path': 'E:\\sktdata\\extracted\\large\\M0003\\wav_48000\\M0003_000001.wav', 'emotion': 'NEUTRAL', 'speaker_id': 'M0003'}
+   NEUTRAL            4797   32.15%
+   ANGRY              2059   13.80%
+   SAD                1813   12.15%
+   JOY                1738   11.65%
+   ANXIOUS            1625   10.89%
+   DRY                1187    7.96%
+   SURPRISE            753    5.05%
+   DOUBT               628    4.21%
+   HURRY               235    1.58%
+   FEAR                 85    0.57%
+   -> 최다/최소 비율 = 56.4 : 1  (클래스 10개)
+
+(분할 test 에 사용한 CSV: test.csv, 14889행)
+
+(분할 train 에 사용한 CSV: train.csv, 89391행)
+
+(분할 val 에 사용한 CSV: validation.csv, 14920행)
+
+[3] 분할별 비교 / 화자 겹침
+ test: 14889행 (test.csv)
+ train: 89391행 (train.csv)
+ val: 14920행 (validation.csv)
+ 분할별 클래스 개수:
+   class               test     train       val
+   ANGRY               1844     11677      2059
+   ANXIOUS             1688      9975      1625
+   DOUBT                612      3693       628
+   DRY                 1280      7448      1187
+   FEAR                  78       490        85
+   HURRY                162      1158       235
+   JOY                 1755     10463      1738
+   NEUTRAL             4797     28782      4797
+   SAD                 1898     11111      1813
+   SURPRISE             775      4594       753
+ 화자 겹침 test∩train = 0명 (각 1 / 6명)
+ 화자 겹침 test∩val = 0명 (각 1 / 1명)
+ 화자 겹침 train∩val = 0명 (각 6 / 1명)
+ 같은 파일 경로가 두 분할에 있음 test∩train = 0
+ 같은 파일 경로가 두 분할에 있음 test∩val = 0
+ 같은 파일 경로가 두 분할에 있음 train∩val = 0
+
+[4] 오디오 경로 존재 확인 + [5] 길이 분포 (표본)
+ train: 표본 200개 중 파일 존재 200개
+ train 클래스별 길이(초) - 표본 최대 300개/클래스, wav만
+   class               n     min  median     max       3초미만비율
+   ANGRY             300    1.38    4.39   11.78          26%
+   ANXIOUS           300    1.37    3.94   11.29          31%
+   DOUBT             300    1.51    3.41   12.53          38%
+   DRY               300    1.46    3.76   10.70          36%
+   FEAR              300    1.53    4.30   13.44          28%
+   HURRY             300    1.64    3.40   10.01          41%
+   JOY               300    1.51    4.05   10.60          32%
+   NEUTRAL           300    3.32    5.27   15.66           0%
+   SAD               300    1.40    4.99   13.64          21%
+   SURPRISE          300    1.34    3.48   16.62          38%
+ val: 표본 200개 중 파일 존재 200개
+ val 클래스별 길이(초) - 표본 최대 300개/클래스, wav만
+   class               n     min  median     max       3초미만비율
+   ANGRY             300    1.49    4.24   11.31          23%
+   ANXIOUS           300    1.60    4.24   10.20          25%
+   DOUBT             300    1.48    3.30   12.85          42%
+   DRY               300    1.50    4.08   14.01          30%
+   FEAR               85    1.67    4.15   11.51          24%
+   HURRY             235    1.64    3.44    9.61          34%
+   JOY               300    1.48    4.10   11.72          27%
+   NEUTRAL           300    3.38    5.17   14.90           0%
+   SAD               300    1.55    4.98   12.35          16%
+   SURPRISE          300    1.38    3.47   10.86          38%
+ test: 표본 200개 중 파일 존재 200개
+ test 클래스별 길이(초) - 표본 최대 300개/클래스, wav만
+   class               n     min  median     max       3초미만비율
+   ANGRY             300    1.27    4.08   10.72          26%
+   ANXIOUS           300    1.45    3.59    9.83          37%
+   DOUBT             300    1.45    2.86   10.46          52%
+   DRY               300    1.34    3.52   10.19          39%
+   FEAR               78    1.59    4.57   14.24          28%
+   HURRY             162    1.60    3.30    9.21          42%
+   JOY               300    1.61    4.21   11.19          25%
+   NEUTRAL           300    3.14    4.66   20.06           0%
+   SAD               300    1.54    4.98   15.36          19%
+   SURPRISE          300    1.33    3.55   11.10          39%
+
+=== 점검 끝 ===

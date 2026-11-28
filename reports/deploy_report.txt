@@ -1,0 +1,35 @@
+nat 앙상블: 검증 Macro F1 0.6546, 온도 T 1.10, 보정 후 ECE 0.032 NLL 0.981 (검증 4189개)
+base 앙상블: 검증 Macro F1 0.6500, 온도 T 1.10, 보정 후 ECE 0.028 NLL 0.971 (검증 4189개)
+{
+  "layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "crop_sec": 3.0,
+  "min_sec": 1.0,
+  "win_sec": 3.0,
+  "min_rest": 1.0,
+  "max_win": 3,
+  "min_user_utts": 10,
+  "n_members": 8,
+  "losses": [
+    "ce",
+    "wce",
+    "focal",
+    "la"
+  ],
+  "seeds": 2,
+  "tiers": {
+    "assertive": 0.6,
+    "hedged": 0.4
+  },
+  "trained": "2026-11-05 18:02:53",
+  "train_rows": 44952,
+  "val_rows": 4189,
+  "note": "학습 데이터: 기존 + cap6000 신규, 화자 8명 전부. 검증은 fold_M0003 va 문장 키."
+}

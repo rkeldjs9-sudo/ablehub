@@ -1,0 +1,4 @@
+experiment,loss,sampler,augment,best_val_macro_f1,model_path
+exp1_focal_loss,focal,False,True,0.318453981672855,C:\Users\PC_1\Desktop\ablehub-model\exp1_focal_loss_model.pt
+exp2_weighted_sampler,weighted_ce,True,True,0.2850905349821301,C:\Users\PC_1\Desktop\ablehub-model\exp2_weighted_sampler_model.pt
+exp3_focal_sampler,focal,True,True,0.27785819473213114,C:\Users\PC_1\Desktop\ablehub-model\exp3_focal_sampler_model.pt

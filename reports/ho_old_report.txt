@@ -1,0 +1,43 @@
+=== 감정 적합도 평가 (ho_old: 질문 24개, 응답 336개, 평가 점수 384개, 쌍대 비교 384개) ===
+※ 평가자 모델 점수입니다. 사람 평가와의 상관(sheet/agree)으로 검증하기 전에는 참고로만 쓰세요. 질문 단위 부트스트랩 95% 신뢰구간.
+
+[1] 조건별 평균 점수 (1~5, 높을수록 좋음)
+  기준                         correct                none          wrong_near           wrong_far
+  emotion_fit       2.73 [2.58,2.89]    3.11 [3.00,3.26]    2.61 [2.51,2.72]    3.12 [2.99,3.26]
+  accuracy          4.93 [4.84,4.99]    4.98 [4.95,5.00]    4.92 [4.85,4.97]    4.94 [4.89,4.98]
+  naturalness       4.43 [4.32,4.52]    4.91 [4.83,4.97]    4.49 [4.41,4.55]    4.97 [4.94,5.00]
+  no_assertion      3.55 [3.34,3.74]    4.97 [4.93,5.00]    3.61 [3.53,3.69]    4.98 [4.94,5.00]
+
+[2] 감정 반영 이득과 오인식 비용 (emotion_fit, 질문별 차이의 평균)
+  감정 반영 이득  correct - none                 -0.39  [-0.52, -0.24]
+  오인식 비용(근접) none - wrong_near             +0.50  [+0.38, +0.64]
+  오인식 비용(최악) none - wrong_far              -0.01  [-0.14, +0.11]
+  올바른 vs 근접 오인식 correct - wrong_near       +0.11  [-0.03, +0.26]
+
+[3] 쌍대 비교: correct 가 선택된 비율 (A/B 순서를 바꿔 두 번 판정; 엇갈리거나 tie 는 0.5)
+  correct vs none        승률  91.1%  [85.9, 95.8]  (비교 96개, 순서 따라 판정이 뒤바뀐 비율 9%)
+  correct vs wrong_near  승률  55.2%  [49.5, 60.9]  (비교 96개, 순서 따라 판정이 뒤바뀐 비율 10%)
+
+[4] 감정별 emotion_fit (질문 평균)  -> 어떤 감정에서 반영 효과가 큰가/작은가
+  감정             correct        none  wrong_near   wrong_far      이득
+  NEUTRAL            nan         nan         nan         nan    +nan
+  JOY                nan         nan         nan         nan    +nan
+  SAD                nan         nan         nan         nan    +nan
+  ANGRY              nan         nan         nan         nan    +nan
+  DRY                nan         nan         nan         nan    +nan
+  ANXIOUS           3.08        3.19        2.19        3.25   -0.10
+  FEAR              2.38        3.04        3.04        3.00   -0.67
+  SURPRISE           nan         nan         nan         nan    +nan
+  HURRY              nan         nan         nan         nan    +nan
+  DOUBT              nan         nan         nan         nan    +nan
+
+[5] 규칙 자동 점검 (조건별)
+  correct     응답   96 | 감정 단정 표현 2개 | 목록 0개 | 평균 127자
+  none        응답   48 | 감정 단정 표현 0개 | 목록 0개 | 평균 132자
+  wrong_near  응답   96 | 감정 단정 표현 0개 | 목록 0개 | 평균 125자
+  wrong_far   응답   96 | 감정 단정 표현 0개 | 목록 0개 | 평균 91자
+
+[6] 판정 (규칙: 이득의 신뢰구간이 0 위 이고 이득 >= +0.2)
+  => 효과가 확인되지 않음  (이득 -0.39, 95% [-0.52, -0.24])
+
+한계: 평가자는 모델이라 사람과 다를 수 있다. 감정 설명(EMO_DESC)과 혼동 쌍(WRONG_NEAR/FAR)은 가정이다. GPT 응답은 실행마다 달라서 --reps 로 반복하면 더 안정적이다.

@@ -1,0 +1,5 @@
+Experiment,Loss,Sampler,Augmentation,Best Val F1,Test Accuracy,Test Macro F1,Test Weighted F1
+baseline,Weighted CE,False,Waveform,0.3324,0.5657,0.4018,0.5709
+exp1_focal_loss,Focal γ=2,False,Waveform,0.3185,,,
+exp2_weighted_sampler,Weighted CE,True,Waveform,0.2851,,,
+exp4_specaugment,Weighted CE,False,Waveform+SpecAugment,0.3326,0.5603,0.3937,0.5576

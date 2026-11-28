@@ -1,0 +1,35 @@
+=== 진단: 혼동행렬 + 클래스별 데이터량 곡선 (DEV 6 fold, FINAL 안 봄) ===
+
+[1] 혼동행렬: 행=정답, 열=예측, 값=정답 중 그렇게 예측한 비율(%) | Macro F1 0.4590
+           ANGRY ANXIO DOUBT   DRY  FEAR HURRY   JOY NEUTR   SAD SURPR   시험수
+  ANGRY       42     4    11    11     3     6     9     1     8     6   432
+  ANXIOUS      8    23    11     4     4     9     6     2    19    16   470
+  DOUBT       10    11    40     7     0     1    10     1     6    12   437
+  DRY         12     4    10    44     1     2     9     4    13     1   441
+  FEAR         9    14     8     2    28     6     8     1    10    13   98
+  HURRY        4    10     3     4     3    56     6     0     5     8   231
+  JOY          8     6     6     7     1     6    46     4     8     8   451
+  NEUTRAL      0     0     1     3     0     0     3    92     0     0   449
+  SAD          7    13     7     7     2     2     3     1    52     6   434
+  SURPRISE     5    16    11     1     4     6     6     1     9    41   432
+
+  클래스별 가장 많이 헷갈린 상대 (정답 -> 오답 상위 2개, 비율)
+    ANGRY     맞힘 42% | 오답 1위 DRY 11%, 2위 DOUBT 11%
+    ANXIOUS   맞힘 23% | 오답 1위 SAD 19%, 2위 SURPRISE 16%
+    DOUBT     맞힘 40% | 오답 1위 SURPRISE 12%, 2위 ANXIOUS 11%
+    DRY       맞힘 44% | 오답 1위 SAD 13%, 2위 ANGRY 12%
+    FEAR      맞힘 28% | 오답 1위 ANXIOUS 14%, 2위 SURPRISE 13%
+    HURRY     맞힘 56% | 오답 1위 ANXIOUS 10%, 2위 SURPRISE 8%
+    JOY       맞힘 46% | 오답 1위 ANGRY 8%, 2위 SURPRISE 8%
+    NEUTRAL   맞힘 92% | 오답 1위 DRY 3%, 2위 JOY 3%
+    SAD       맞힘 52% | 오답 1위 ANXIOUS 13%, 2위 DRY 7%
+    SURPRISE  맞힘 41% | 오답 1위 ANXIOUS 16%, 2위 DOUBT 11%
+
+[2] 대상 클래스의 학습 파일만 줄였을 때 그 클래스 F1 (DEV 6 fold 합산, 시험B)
+  클래스       학습파일(100%)    25%    50%   100%
+  FEAR               474   0.297   0.193   0.276
+  ANXIOUS           2155   0.126   0.231   0.253
+  SURPRISE          2175   0.298   0.363   0.414
+  HURRY             1153   0.405   0.512   0.511
+  (열: 그 클래스 학습 파일을 해당 비율만 사용 / 마지막 열은 전부 사용. fold 평균 학습 파일 수 기준)
+  해석: 오른쪽 끝(100%)과 왼쪽(25%)의 차이가 0.03 이내면 '변화 없음'
